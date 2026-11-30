@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Casa Fuera de Casa"
+description = "Un sitio web acogedor y responsivo para una cafetería de comida casera en Guadalajara, con menú editable, ubicación, reservaciones y detalles del proyecto académico."
+version = "1.0.0"
+id = "artifacts/casa-fuera-de-casa"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22833
+
+[services.development]
+run = "pnpm --filter @workspace/casa-fuera-de-casa run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/casa-fuera-de-casa", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/casa-fuera-de-casa/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22833"
+BASE_PATH = "/"

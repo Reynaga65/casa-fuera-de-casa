@@ -1,0 +1,109 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: reservations
+    description: Reservation requests for Casa Fuera de Casa
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /reservations:
+    post:
+      operationId: createReservation
+      tags: [reservations]
+      summary: Submit a reservation request
+      description: Stores a reservation request for the cafe to follow up on.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReservationInput"
+      responses:
+        "201":
+          description: Reservation request received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReservationReceipt"
+        "400":
+          description: Invalid reservation request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ReservationInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          minLength: 8
+          maxLength: 24
+          pattern: "^\\+?[0-9][0-9 ()-]{6,22}$"
+        reservationDate:
+          type: string
+          format: date
+        message:
+          type: string
+          maxLength: 1500
+      required:
+        - name
+        - email
+        - phone
+        - reservationDate
+    ReservationReceipt:
+      type: object
+      properties:
+        id:
+          type: integer
+        receivedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - receivedAt
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
