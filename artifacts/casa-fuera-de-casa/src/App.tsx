@@ -229,7 +229,10 @@ function Home() {
           <div className="footer-brand"><a className="footer-wordmark" href="#inicio"><span className="footer-mark"><Leaf size={19} /></span><span>casa fuera<small>de casa</small></span></a><p>Un lugar para sentirte<br />como en casa.</p></div>
           <div className="footer-column"><p className="footer-label">ENCUÉNTRANOS</p><address>{address}</address><a href="tel:+523338257936">+52 (33) 3825-7936</a></div>
           <div className="footer-column academic"><p className="footer-label">PROYECTO ACADÉMICO</p><p><strong>Alumno</strong>Juan Manuel Ramos Reynaga</p><p><strong>Materia</strong>Desarrollo de Aplicaciones Web en la Nube y Móviles</p><p><strong>Profesor</strong>Zeus Emanuel Gutiérrez Cobián</p><p><strong>Calendario</strong>2026B</p></div>
-          <div className="cucei-placeholder" aria-label="Espacio reservado para el logo oficial de CUCEI"><span className="placeholder-mark">CUCEI</span><span>Espacio para logo institucional</span><small>Centro Universitario de Ciencias Exactas e Ingenierías<br />Universidad de Guadalajara</small></div>
+          <div className="cucei-placeholder" aria-label="Logo institucional de CUCEI, Universidad de Guadalajara">
+            <img className="cucei-logo" src="/logo-cucei.png" alt="Logotipo institucional de CUCEI" />
+            <div className="cucei-copy"><strong>CUCEI</strong><span>Centro Universitario de Ciencias Exactas e Ingenierías</span><small>Universidad de Guadalajara</small></div>
+          </div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Casa Fuera de Casa</span><span>Libertad 1700 · Colonia Americana · Guadalajara, Jalisco</span><a href="#inicio">Volver arriba <ChevronDown size={13} /></a></div>
       </footer>
