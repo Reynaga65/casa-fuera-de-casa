@@ -177,7 +177,7 @@ function Home() {
             <div className="hero-address"><span className="hero-line" /> Libertad 1700, Col. Americana</div>
           </div>
           <div className="hero-art">
-            <img src="/cafe-table.jpg" alt="Mesa acogedora de café con comida casera y luz cálida" />
+            <img src="/hero-cafeteria.png" alt="Guisados y pasteles en la vitrina de la cafetería" />
             <div className="photo-caption"><span>UN MOMENTO PARA TI</span><span>GUADALAJARA, JAL.</span></div>
             <div className="hero-stamp"><span>HECHO PARA</span><strong>sentirse<br />en casa</strong><Leaf size={17} /></div>
           </div>
