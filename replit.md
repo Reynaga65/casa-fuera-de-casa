@@ -1,6 +1,6 @@
-# [Project name]
+# Casa Fuera de Casa
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Sitio web responsivo para una cafetería de comida casera en Guadalajara, con mapa y solicitudes de reservación.
 
 ## Run & Operate
 
@@ -22,15 +22,20 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/casa-fuera-de-casa` — sitio público de la cafetería
+- `lib/api-spec/openapi.yaml` — contrato del endpoint de reservaciones
+- `lib/db/src/schema/reservation-requests.ts` — datos persistidos de las solicitudes
+- `artifacts/api-server/src/routes/reservations.ts` — validación y guardado de reservaciones
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Las solicitudes se guardan en PostgreSQL; el sitio no afirma que envió un correo.
+- El menú visible usa ejemplos editables y no publica precios ni disponibilidad como información oficial.
+- Las fechas se guardan como día de calendario y no permiten reservar antes de hoy en Guadalajara.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Página de una sola sección con información del negocio, servicios, menú de muestra, mapa y formulario de reservación.
 
 ## User preferences
 
@@ -38,7 +43,7 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Después de cambiar `lib/api-spec/openapi.yaml`, ejecutar codegen antes de usar los tipos y hooks generados.
 
 ## Pointers
 
